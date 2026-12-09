@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+$common_css
+/* full-bleed: 사진·그림을 화면 가득 깔고 왼쪽을 짙은 색으로 덮어 흰 글씨를 얹는다. 진중한 발표용 */
+body {
+  --stack-top: 330px;
+  --bg: #0D1626; --shade: 13, 22, 38; --focus-x: 72%; --focus-y: 50%;
+  --client: #8FB4FF; --ink: #FFFFFF; --body: #D5DEEC; --accent-1: #8FB4FF; --line: rgba(255, 255, 255, .55);
+}
+$palette_css
+body { background: var(--bg); }
+/* 큰 data URI 는 var() 와 한 선언에 섞으면 Chrome 이 버린다. 이미지와 위치를 나눠 적는다 */
+.photo { background-image: url("$element_uri"); background-position: var(--focus-x) var(--focus-y); background-size: cover; background-repeat: no-repeat; }
+.shade {
+  background:
+    linear-gradient(90deg, rgba(var(--shade), .96) 0%, rgba(var(--shade), .88) 34%, rgba(var(--shade), .35) 62%, rgba(var(--shade), 0) 82%),
+    linear-gradient(0deg, rgba(var(--shade), .55) 0%, rgba(var(--shade), 0) 30%);
+}
+.rule { position: absolute; left: 129px; top: 1062px; width: 1496px; height: 1px; background: rgba(255, 255, 255, .22); }
+.ci.empty, .company.empty { border-color: rgba(255, 255, 255, .45); color: rgba(255, 255, 255, .75); }
+.company { bottom: 66px; }
+.concept { color: var(--body); display: flex; align-items: center; gap: 22px; font-weight: 600; }
+.concept::before { content: ""; width: 56px; height: 3px; background: var(--accent-1); flex: none; }
+.pills { gap: 14px; }
+.pill { border-radius: 25px; border: 2px solid var(--line); color: #fff; }
+.pill.event { background: #fff; color: var(--bg); border-color: #fff; }
+</style>
+</head>
+<body class="$mode">
+<div class="layer photo"></div>
+<div class="layer shade"></div>
+<div class="rule"></div>
+<div class="text" data-max="760">
+  <div class="ci $client_ci_class">$client_ci</div>
+  <div class="stack">
+    <div class="client">$client</div>
+    <div class="title">$title_html</div>
+    <div class="concept">$concept</div>
+    <div class="pills"><div class="pill event">$event</div><div class="pill date">$date</div></div>
+  </div>
+  <div class="company $company_ci_class">$company_ci</div>
+</div>
+<script>
+$fit_js
+</script>
+</body>
+</html>

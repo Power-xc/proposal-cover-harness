@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+$common_css
+/* photo-mosaic: 사진 한 장을 둥근 타일로 나눠 이어 보이게 하고, 단색 타일과 유리 카드로 리듬을 준다 */
+body {
+  --stack-top: 296px;
+  --bg: #F4F6F9; --frame: #F2F5F9; --frame-line: #E1E7EF;
+  --client: #4B6595; --ink: #17213A; --body: #2B3A55; --accent-1: #5873A3; --accent-2: #B9C6DB; --navy: #1E2D4D;
+}
+$palette_css
+body { background: var(--bg); }
+.base { background: linear-gradient(160deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 55%, rgba(220, 228, 240, .35) 100%); }
+.frame { position: absolute; left: 868px; top: 63px; width: 821px; height: 1108px; border-radius: 50px;
+  background: var(--frame); border: 2px solid var(--frame-line); }
+.tile { position: absolute; border-radius: 34px; overflow: hidden; }
+.photo { background-image: url("$element_uri"); background-repeat: no-repeat; }
+.solid.dark { background: var(--accent-1); }
+.solid.light { background: var(--accent-2); box-shadow: 0 0 0 20px var(--frame); }
+.glass { position: absolute; left: 812px; top: 789px; width: 235px; height: 148px; border-radius: 24px;
+  background: rgba(255, 255, 255, .86); backdrop-filter: blur(14px);
+  box-shadow: 0 22px 50px rgba(36, 54, 92, .16), 0 2px 6px rgba(36, 54, 92, .06); border: 1.5px solid rgba(255, 255, 255, .9); }
+.glass svg { position: absolute; left: 32px; top: 30px; }
+.glass .bar { position: absolute; height: 10px; border-radius: 5px; background: #D3DBE7; }
+.concept { color: var(--body); display: flex; align-items: center; gap: 18px; }
+.concept .arrow { width: 42px; height: 42px; border-radius: 10px; background: var(--accent-1); display: flex; align-items: center; justify-content: center; }
+.pills { gap: 12px; }
+.pill { border-radius: 25px; }
+.pill.event { background: var(--navy); color: #fff; }
+.pill.date { border: 2px solid #CBD3DF; color: var(--body); background: rgba(255, 255, 255, .6); }
+</style>
+</head>
+<body class="$mode">
+<div class="layer base"></div>
+<div class="frame"></div>
+<div id="tiles"></div>
+<div class="glass">
+  <svg width="44" height="50" viewBox="0 0 44 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-1)">
+    <path d="M22 3 L40 10 V24 C40 36 32 44 22 47 C12 44 4 36 4 24 V10 Z"/><path d="M14 25 L20 31 L31 19"/>
+  </svg>
+  <div class="bar" style="left:100px;top:46px;width:102px"></div>
+  <div class="bar" style="left:100px;top:66px;width:66px"></div>
+  <div class="bar" style="left:26px;top:105px;width:184px;height:14px;border-radius:7px;background:#C9D4E5"></div>
+</div>
+<div class="text" data-max="700">
+  <div class="ci $client_ci_class">$client_ci</div>
+  <div class="stack">
+    <div class="client">$client</div>
+    <div class="title">$title_html</div>
+    <div class="concept"><span class="arrow"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 H18 M12 5 L18 11 L12 17"/></svg></span><span>$concept</span></div>
+    <div class="pills"><div class="pill event">$event</div><div class="pill date">$date</div></div>
+  </div>
+  <div class="company $company_ci_class">$company_ci</div>
+</div>
+<script>
+$fit_js
+// 사진 한 장을 GRID 전체에 cover 로 깔고, 타일마다 그 자리 부분만 보이게 한다
+var GRID = { x: 901, y: 96, w: 757, h: 1042 };
+var TILES = [["solid dark", 901, 96, 198, 200], ["photo", 1119, 96, 539, 472], ["photo", 901, 316, 198, 822],
+             ["photo", 1119, 588, 539, 550], ["solid light", 1479, 960, 179, 178]];
+function drawTiles(iw, ih) {
+  var k = Math.max(GRID.w / iw, GRID.h / ih), bw = iw * k, bh = ih * k;
+  var ox = GRID.x + (GRID.w - bw) / 2, oy = GRID.y + (GRID.h - bh) / 2;
+  document.getElementById("tiles").innerHTML = TILES.map(function (t) {
+    var s = "left:" + t[1] + "px;top:" + t[2] + "px;width:" + t[3] + "px;height:" + t[4] + "px";
+    if (t[0] === "photo") s += ";background-size:" + bw + "px " + bh + "px;background-position:" + (ox - t[1]) + "px " + (oy - t[2]) + "px";
+    return '<div class="tile ' + t[0] + '" style="' + s + '"></div>';
+  }).join("");
+}
+var probe = new Image();
+probe.onload = function () { drawTiles(probe.naturalWidth, probe.naturalHeight); };
+probe.src = "$element_uri";
+</script>
+</body>
+</html>

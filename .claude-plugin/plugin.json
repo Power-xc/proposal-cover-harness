@@ -1,0 +1,22 @@
+{
+  "name": "proposal-cover-harness",
+  "version": "1.0.0",
+  "description": "제안서 표지 하네스 — 제안요청서(RFP)를 읽고 콘셉트·방향을 잡은 뒤, GPT로 표지 요소를 뽑고 레이아웃에 합성해 A4 300dpi 표지 시안(배경·글배치)을 만드는 AI 에이전트 워크플로우",
+  "author": {
+    "name": "Power-xc",
+    "url": "https://github.com/Power-xc"
+  },
+  "homepage": "https://github.com/Power-xc/proposal-cover-harness",
+  "repository": "https://github.com/Power-xc/proposal-cover-harness",
+  "license": "MIT",
+  "keywords": [
+    "proposal",
+    "cover",
+    "rfp",
+    "hwpx",
+    "gpt-image",
+    "codex",
+    "design-workflow",
+    "agent-skills"
+  ]
+}

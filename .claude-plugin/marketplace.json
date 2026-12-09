@@ -1,0 +1,25 @@
+{
+  "name": "proposal-cover-harness",
+  "owner": {
+    "name": "Power-xc"
+  },
+  "description": "이 저장소 자체가 유일한 플러그인이다. /plugin marketplace add Power-xc/proposal-cover-harness 후 /plugin install proposal-cover-harness@proposal-cover-harness 로 설치한다.",
+  "plugins": [
+    {
+      "name": "proposal-cover-harness",
+      "source": "./",
+      "displayName": "Proposal Cover Harness",
+      "description": "제안서 표지 하네스 — 제안요청서(RFP)를 읽고 콘셉트·방향을 잡은 뒤, GPT로 표지 요소를 뽑고 레이아웃에 합성해 A4 300dpi 표지 시안(배경·글배치)을 만드는 AI 에이전트 워크플로우",
+      "category": "design",
+      "tags": [
+        "proposal",
+        "cover",
+        "rfp",
+        "design"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/Power-xc/proposal-cover-harness",
+      "repository": "https://github.com/Power-xc/proposal-cover-harness"
+    }
+  ]
+}

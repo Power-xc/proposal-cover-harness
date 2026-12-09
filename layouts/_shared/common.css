@@ -1,0 +1,29 @@
+/* A·B 공통: 1754×1240 CSS px 캔버스를 2배로 찍어 3508×2480(A4 가로 300dpi)을 만든다 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1754px; height: 1240px; overflow: hidden; }
+body {
+  position: relative;
+  font-family: "Pretendard", "Pretendard Variable", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+.layer { position: absolute; inset: 0; }
+body.bg .text { display: none; }
+
+.text { position: absolute; left: 129px; top: 0; width: 760px; height: 100%; }
+.ci {
+  position: absolute; left: 0; top: 113px; height: 63px; min-width: 298px; padding: 0 28px;
+  display: flex; align-items: center; justify-content: center;
+}
+.ci.empty { border: 2px dashed #C3CAD6; border-radius: 8px; color: #8A93A3; font-size: 19px; font-weight: 600; }
+.ci img { max-height: 63px; max-width: 320px; }
+.stack { position: absolute; left: 0; top: var(--stack-top); }
+.client { font-size: 35px; font-weight: 700; letter-spacing: -0.02em; color: var(--client); }
+.title { margin-top: 24px; font-size: 80px; font-weight: 800; line-height: 1.13; letter-spacing: -0.04em; color: var(--ink); }
+.title .line { width: max-content; white-space: nowrap; }
+.concept { margin-top: 38px; width: max-content; white-space: nowrap; font-size: 34px; font-weight: 700; letter-spacing: -0.03em; }
+.pills { margin-top: 44px; display: flex; align-items: center; }
+.pill { height: 50px; padding: 0 22px; display: flex; align-items: center; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.company { position: absolute; left: 0; bottom: 92px; height: 58px; display: flex; align-items: center; }
+.company.empty { min-width: 260px; justify-content: center; border: 2px dashed #C3CAD6; border-radius: 8px; color: #8A93A3; font-size: 19px; font-weight: 600; }
+.company img { max-height: 58px; max-width: 320px; }

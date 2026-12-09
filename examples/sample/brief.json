@@ -1,0 +1,78 @@
+{
+  "client": "예시대학교",
+  "title": [
+    "차세대 통합 포털",
+    "고도화 사업"
+  ],
+  "concept": "AI 기반 맞춤형 학생 서비스 플랫폼",
+  "event": "제안설명회",
+  "date": "2027. 03",
+  "client_logo": null,
+  "company_logo": null,
+  "rfp_keywords": [
+    "통합 포털",
+    "개인화",
+    "AI 상담",
+    "모바일",
+    "학사 데이터"
+  ],
+  "directions": [
+    {
+      "id": "A",
+      "name": "글래스 3D 키비주얼 — 'AI 허브'",
+      "why": "RFP 핵심이 포털 하나로 학생 서비스를 모으는 것이라, 가운데 허브와 둘레 서비스 카드로 '모인다'를 보여 준다",
+      "layout": "illustration",
+      "element": {
+        "preset": "3d-illustration",
+        "size": "1536x1024",
+        "fields": {
+          "center": "a glowing frosted-glass hexagon hub with a simple sparkle AI symbol inside",
+          "landmark": "a modern university main building with a slim clock tower",
+          "cards": [
+            "student profile card",
+            "chat bubble",
+            "calendar",
+            "bar chart",
+            "graduation cap",
+            "smartphone"
+          ],
+          "tone": "white + cobalt blue + light cyan"
+        }
+      }
+    },
+    {
+      "id": "B",
+      "name": "캠퍼스 사진 모자이크 — 차분한 그린",
+      "why": "같은 사업이라도 발표 분위기를 차분하게 가져가고 싶을 때 쓰는 안. 학교 고유색이 녹색 계열이라 팔레트를 바꿨다",
+      "layout": "photo-mosaic",
+      "palette": {
+        "--client": "#2F6B66",
+        "--accent-1": "#3F7F7A",
+        "--accent-2": "#BFD8D3",
+        "--navy": "#1D3B3A",
+        "--ink": "#14211F"
+      },
+      "element": {
+        "preset": "architecture-photo",
+        "size": "1024x1536",
+        "fields": {
+          "subject": "a modern university library with white stone vertical fins and a tall glass curtain wall",
+          "tone": "Calm, slightly desaturated tones (white stone, grey-green glass, deep green trees)"
+        }
+      }
+    },
+    {
+      "id": "C",
+      "name": "블루아워 캠퍼스 풀블리드 — 진중한 다크",
+      "why": "최종 발표 심사처럼 무게감이 필요할 때 쓰는 안. 밝은 두 안과 대비되게 어두운 사진 위에 흰 글씨를 얹었다",
+      "layout": "full-bleed",
+      "palette": {
+        "--focus-x": "78%"
+      },
+      "element": {
+        "size": "1536x1024",
+        "prompt": "Wide editorial architectural photograph of a modern university campus building at blue hour, deep navy dusk sky, warm lights glowing through a large glass curtain wall, white stone facade with vertical fins, a few trees in silhouette, the building placed in the right half of the frame with calm open sky and darker space on the left half. Slightly desaturated, cinematic, sharp details. No people, no cars, no text, no signage, no logos, no watermarks."
+      }
+    }
+  ]
+}

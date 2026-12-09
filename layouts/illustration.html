@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+$common_css
+/* illustration: 흰 바탕 3D 일러스트를 오른쪽 아래에 앉히고, 실선 리본·궤도로 공간감을 준다 */
+body {
+  --stack-top: 258px;
+  --bg: #F7F8FC; --tint-1: rgba(203, 193, 255, .40); --tint-2: rgba(196, 218, 255, .45);
+  --client: #2F5BEA; --ink: #111318; --accent-1: #2463EB; --accent-2: #1FA6D8; --navy: #15204A;
+  --ribbon-1: #A9B4FF; --ribbon-2: #5A63E8; --ribbon-3: #8B7CF0; --orbit: #D6DDF0; --dot: #22B3C8;
+}
+$palette_css
+body { background: var(--bg); }
+.base {
+  background:
+    radial-gradient(900px 700px at 92% 6%, var(--tint-1), transparent 62%),
+    radial-gradient(1000px 760px at 72% 80%, var(--tint-2), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, 0) 100%);
+}
+.halo { position: absolute; left: 760px; top: 330px; width: 960px; height: 960px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0)); }
+#el { position: absolute; mix-blend-mode: multiply; visibility: hidden; }
+.concept { background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pills { border: 2px solid var(--navy); border-radius: 25px; width: max-content; overflow: hidden; }
+.pill.event { background: var(--navy); color: #fff; }
+.pill.date { color: var(--navy); padding: 0 26px; }
+</style>
+</head>
+<body class="$mode">
+<div class="layer base"></div>
+<svg id="decor" class="layer" width="1754" height="1240" viewBox="0 0 1754 1240"></svg>
+<div class="halo"></div>
+<img id="el" src="$element_uri" alt="">
+<div class="text" data-max="700">
+  <div class="ci $client_ci_class">$client_ci</div>
+  <div class="stack">
+    <div class="client">$client</div>
+    <div class="title">$title_html</div>
+    <div class="concept">$concept</div>
+    <div class="pills"><div class="pill event">$event</div><div class="pill date">$date</div></div>
+  </div>
+  <div class="company $company_ci_class">$company_ci</div>
+</div>
+<script>
+$fit_js
+var css = function (name) { return getComputedStyle(document.body).getPropertyValue(name).trim(); };
+
+// 두 베지어 곡선 사이를 n 가닥으로 채운 실선 리본. 가운데 조절점을 엇갈려 꼬인 결을 만든다
+function ribbon(a, b, n, width) {
+  var lerp = function (p, q, t) { return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; };
+  var out = "";
+  for (var i = 0; i < n; i++) {
+    var t = i / (n - 1);
+    var p = [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], 1 - t), lerp(a[3], b[3], t)];
+    var d = "M" + p[0] + " C" + p[1] + " " + p[2] + " " + p[3];
+    out += '<path d="' + d + '" stroke="url(#rb)" stroke-width="' + width + '" fill="none" opacity="' + (0.18 + 0.5 * (1 - Math.abs(t - 0.5) * 2)).toFixed(2) + '"/>';
+  }
+  return out;
+}
+
+function drawDecor() {
+  var svg = document.getElementById("decor");
+  svg.innerHTML =
+    '<defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + css("--ribbon-1") + '" stop-opacity=".5"/>' +
+    '<stop offset=".55" stop-color="' + css("--ribbon-2") + '"/><stop offset="1" stop-color="' + css("--ribbon-3") + '" stop-opacity=".7"/></linearGradient>' +
+    '<radialGradient id="glow"><stop offset="0" stop-color="' + css("--dot") + '" stop-opacity=".35"/><stop offset="1" stop-color="' + css("--dot") + '" stop-opacity="0"/></radialGradient>' +
+    // 궤도선은 글 영역(왼쪽)으로 갈수록 사라지게 해 제목 뒤를 지나지 않게 한다
+    '<linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0"><stop offset=".40" stop-color="#fff" stop-opacity="0"/><stop offset=".56" stop-color="#fff"/></linearGradient>' +
+    '<mask id="textSafe"><rect width="1754" height="1240" fill="url(#fadeL)"/></mask></defs>' +
+    '<g fill="none" stroke="' + css("--orbit") + '" mask="url(#textSafe)"><circle cx="1215" cy="820" r="455" stroke-width="1.4"/>' +
+    '<circle cx="1215" cy="820" r="590" stroke-width="1.2" stroke-dasharray="3 9"/><circle cx="1215" cy="820" r="720" stroke-width="1" opacity=".7"/></g>' +
+    ribbon([[1110, -30], [1330, 110], [1520, 150], [1790, 330]], [[1250, -30], [1430, 40], [1640, 10], [1790, 170]], 70, 0.9) +
+    ribbon([[1440, 1270], [1560, 1170], [1660, 1150], [1790, 1080]], [[1560, 1270], [1640, 1210], [1700, 1190], [1790, 1160]], 40, 0.8) +
+    '<circle cx="990" cy="292" r="26" fill="url(#glow)"/><circle cx="990" cy="292" r="9" fill="' + css("--dot") + '"/>' +
+    '<circle cx="1137" cy="113" r="6.5" fill="' + css("--navy") + '"/><circle cx="1551" cy="352" r="5" fill="' + css("--ribbon-2") + '"/>' +
+    '<circle cx="966" cy="449" r="6" fill="' + css("--ribbon-3") + '" opacity=".85"/>';
+}
+
+// 흰 바탕 일러스트의 실제 그림 영역을 재서 오른쪽 아래 자리(TARGET)에 맞춰 놓는다
+var TARGET = { x: 720, y: 460, w: 990, h: 705 };
+function placeElement() {
+  var img = document.getElementById("el");
+  var W = 384, H = Math.round(W * img.naturalHeight / img.naturalWidth);
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var cx = cv.getContext("2d"); cx.drawImage(img, 0, 0, W, H);
+  var px = cx.getImageData(0, 0, W, H).data, x0 = W, y0 = H, x1 = 0, y1 = 0;
+  for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+    var i = (y * W + x) * 4;
+    if (Math.min(px[i], px[i + 1], px[i + 2]) < 236) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  }
+  if (x1 <= x0) { x0 = 0; y0 = 0; x1 = W; y1 = H; }
+  var k = Math.min(TARGET.w / (x1 - x0 + 1), TARGET.h / (y1 - y0 + 1));
+  img.style.width = (W * k) + "px";
+  img.style.left = (TARGET.x + (TARGET.w - (x1 - x0 + 1) * k) / 2 - x0 * k) + "px";
+  img.style.top = (TARGET.y + TARGET.h - (y1 + 1) * k) + "px";
+  img.style.visibility = "visible";
+}
+
+drawDecor();
+window.addEventListener("load", placeElement);
+</script>
+</body>
+</html>
