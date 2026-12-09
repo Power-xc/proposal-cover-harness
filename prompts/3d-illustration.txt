@@ -1,7 +1,8 @@
-A premium 3D isometric illustration for a public-sector IT proposal cover, on a pure white (#FFFFFF) background with nothing else around it.
-Centerpiece: {center}, standing on a low round glossy white platform.
-Behind it: {landmark}, rendered in white with soft accents of the palette, slightly smaller so it reads as the backdrop.
-Floating around the centerpiece: frosted glassmorphism cards with rounded corners, each showing one simple glowing icon: {cards}.
-Connect the cards with thin glowing orbit lines and small glass spheres. A few small rounded teal trees at the platform edge.
-Style: clean soft studio lighting, {tone} palette, subtle reflections, high detail, centered composition with generous white margin on every side.
+A refined, minimal 3D illustration for a public-sector proposal cover, on a pure white (#FFFFFF) background with nothing else around it.
+Centerpiece: {center}, standing on a low, thin round white base.
+Behind it: {landmark}, simplified like an architectural model, in white and light warm grey.
+Around the centerpiece, at most three small rounded cards, each with one simple line icon: {cards}.
+Materials: matte, clay-like surfaces with soft ambient-occlusion shadows. No glow, no neon, no glassmorphism, no lens flare, no floating particles.
+Palette: white and light warm grey, with {tone} as the only accent color, used sparingly on a few details.
+Calm, premium, uncluttered composition with generous white margin on every side.
 Do not include any text, letters, numbers, logos or watermarks.

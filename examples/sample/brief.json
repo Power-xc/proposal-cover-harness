@@ -19,24 +19,21 @@
   "directions": [
     {
       "id": "A",
-      "name": "글래스 3D 키비주얼 — 'AI 허브'",
+      "name": "정돈된 3D 오브젝트 — 'AI 허브'",
       "why": "RFP 핵심이 포털 하나로 학생 서비스를 모으는 것이라, 가운데 허브와 둘레 서비스 카드로 '모인다'를 보여 준다",
       "layout": "illustration",
       "element": {
         "preset": "3d-illustration",
         "size": "1536x1024",
         "fields": {
-          "center": "a glowing frosted-glass hexagon hub with a simple sparkle AI symbol inside",
+          "center": "a matte white hexagon hub with a small navy sparkle emblem",
           "landmark": "a modern university main building with a slim clock tower",
           "cards": [
             "student profile card",
             "chat bubble",
-            "calendar",
-            "bar chart",
-            "graduation cap",
-            "smartphone"
+            "calendar"
           ],
-          "tone": "white + cobalt blue + light cyan"
+          "tone": "muted navy blue (#2B4C7E)"
         }
       }
     },
