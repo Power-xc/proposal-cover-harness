@@ -1,0 +1,56 @@
+{
+  "client": "국립부경대학교",
+  "title": [
+    "수요자 맞춤형",
+    "정보시스템 고도화 사업"
+  ],
+  "concept": "정부통합인증 기반 사용자 중심 대학 포털",
+  "event": "제안 발표",
+  "date": "20XX. XX",
+  "client_logo": null,
+  "company_logo": null,
+  "sources": {
+    "client": "RFP 표지의 주관기관",
+    "title": "RFP 표지의 사업명",
+    "concept": "RFP 핵심 과업(포털 로그인 인증체계 개선)을 한 문장으로",
+    "event": "RFP에 사업 설명회 일정이 없어 '제안 발표'로",
+    "date": "RFP에 평가 일시가 없어 미정",
+    "note": "RFP 원본과 추출 텍스트는 RFP 보안유지 조항 때문에 저장소에 넣지 않았다"
+  },
+  "directions": [
+    {
+      "id": "A",
+      "name": "정돈된 3D 오브젝트 — 인증",
+      "why": "핵심 과업이 포털 로그인 인증체계 개선(정부통합인증 연계)이라, 인증을 뜻하는 방패를 주인공으로 두고 로그인·지문·모바일 확인 카드 세 개만 곁들였다",
+      "layout": "illustration",
+      "element": {
+        "preset": "3d-illustration",
+        "size": "1536x1024",
+        "fields": {
+          "center": "a matte white shield with a small navy keyhole emblem",
+          "landmark": "a simplified university main building with a small clock tower",
+          "cards": [
+            "login screen",
+            "fingerprint",
+            "smartphone with a check mark"
+          ],
+          "tone": "muted navy blue (#2B4C7E)"
+        }
+      }
+    },
+    {
+      "id": "B",
+      "name": "캠퍼스 사진 모자이크",
+      "why": "대학 정보시스템 사업이라 캠퍼스 건물 사진으로 현장을 보여 주는 차분한 안",
+      "layout": "photo-mosaic",
+      "element": {
+        "preset": "architecture-photo",
+        "size": "1024x1536",
+        "fields": {
+          "subject": "a modern university building with white stone vertical fins and a glass curtain wall",
+          "tone": "Cool, slightly desaturated tones (white stone, blue-grey glass, soft green)"
+        }
+      }
+    }
+  ]
+}

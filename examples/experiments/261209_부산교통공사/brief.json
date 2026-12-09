@@ -1,0 +1,80 @@
+{
+  "client": "부산교통공사",
+  "title": [
+    "임직원 포털시스템",
+    "고도화 사업"
+  ],
+  "concept": "운영 데이터와 업무를 잇는 임직원 포털",
+  "event": "제안 발표",
+  "date": "20XX. XX",
+  "client_logo": null,
+  "company_logo": null,
+  "sources": {
+    "client": "퍼블리싱 login.html <title>:: 부산교통공사 포털시스템 ::",
+    "title": "RFP 없음 — 포털시스템 이름에 '고도화 사업'을 붙인 임시 사업명 (RFP 받으면 교체)",
+    "concept": "퍼블리싱 화면 구성: 그룹웨어·예약 + 수송실적·역별 승하차·장애 현황 리포트",
+    "palette": "퍼블리싱 css 주 색 #108CCF 를 채도·명도 낮춰 #1D6A9E",
+    "date": "RFP 없음 → 미정"
+  },
+  "directions": [
+    {
+      "id": "A",
+      "name": "정돈된 3D 오브젝트 — 전동차와 업무",
+      "why": "포털 주 사용자가 역·차량 현장 임직원이고 수송실적·승하차 리포트가 핵심 화면이라, 전동차 한 량과 일정·차트·문서 카드를 한 장면에 모았다",
+      "layout": "illustration",
+      "palette": {
+        "--client": "#1D6A9E",
+        "--accent-1": "#1D6A9E"
+      },
+      "element": {
+        "preset": "3d-illustration",
+        "size": "1536x1024",
+        "fields": {
+          "center": "a simplified modern metro train car on a short track segment",
+          "landmark": "a minimal subway station canopy with platform screen doors",
+          "cards": [
+            "calendar with a check mark",
+            "bar chart",
+            "document"
+          ],
+          "tone": "muted cobalt blue (#1D6A9E)"
+        }
+      }
+    },
+    {
+      "id": "B",
+      "name": "역사 사진 모자이크",
+      "why": "역 승강장 사진으로 공사의 업무 현장을 보여 준다. 공사 포털의 블루를 낮춘 색으로 타일을 맞췄다",
+      "layout": "photo-mosaic",
+      "palette": {
+        "--client": "#1D6A9E",
+        "--accent-1": "#1D6A9E",
+        "--accent-2": "#C3DBEA",
+        "--navy": "#14324A"
+      },
+      "element": {
+        "preset": "architecture-photo",
+        "size": "1024x1536",
+        "fields": {
+          "subject": "a clean, modern subway station platform with glass platform screen doors and long linear ceiling lights",
+          "tone": "Cool, clean tones (white, light grey, steel blue)"
+        }
+      }
+    },
+    {
+      "id": "C",
+      "name": "블루아워 고가철도 — 다크",
+      "why": "최종 발표용 무게감 있는 안. 해안 도시를 달리는 고가 전동차로 지역성을 담되 실제 노선·차량은 흉내 내지 않았다",
+      "layout": "full-bleed",
+      "palette": {
+        "--client": "#8CC8F0",
+        "--accent-1": "#8CC8F0",
+        "--focus-x": "80%"
+      },
+      "element": {
+        "size": "1536x1024",
+        "prompt": "Wide editorial photograph of a modern elevated metro train crossing a long bridge in a coastal city at blue hour, calm sea and soft city lights in the background, the train and bridge placed in the right half of the frame, darker open sky on the left half. Slightly desaturated, cinematic, sharp details. Generic train design. No people, no text, no signage, no logos, no watermarks."
+      }
+    }
+  ]
+}
