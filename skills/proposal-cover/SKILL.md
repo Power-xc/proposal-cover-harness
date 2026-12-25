@@ -1,6 +1,6 @@
 ---
 name: proposal-cover
-description: 제안요청서(RFP, hwpx·pdf)를 읽고 제안서 표지 시안을 만든다. RFP에서 콘셉트와 방향 2~3개를 잡고, GPT(Codex 이미지 생성)로 표지 요소 이미지를 뽑은 뒤, 레이아웃에 합성해 A4 가로 300dpi 배경(글없음)과 글배치 예시를 낸다. 「제안서 표지 만들어줘」, 「RFP로 표지 시안」, 「제안서 커버 이미지」, 「표지 배경 뽑아줘」, 「/proposal-cover」에 사용한다.
+description: 제안요청서(RFP, hwpx·pdf)를 읽고 제안서 표지 시안을 만든다. 방향 2~3개마다 GPT로 그림을 뽑아 A4 300dpi 배경과 글배치 예시를 낸다. 「제안서 표지 만들어줘」, 「RFP로 표지 시안」, /proposal-cover
 ---
 
 # 제안서 표지 하네스
