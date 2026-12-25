@@ -13,6 +13,7 @@ manual 백엔드는 ChatGPT 에 붙여 넣을 프롬프트와 저장할 경로�
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -49,8 +50,9 @@ def build_prompt(element):
 
 def next_path(elements, id_):
     elements.mkdir(parents=True, exist_ok=True)
-    n = 1 + sum(1 for _ in elements.glob(f"{id_}-*.png"))
-    return elements / f"{id_}-{n}.png"
+    names = (re.fullmatch(rf"{re.escape(id_)}-(\d+)\.png", p.name) for p in elements.iterdir())
+    last = max((int(m.group(1)) for m in names if m), default=0)
+    return elements / f"{id_}-{last + 1}.png"
 
 
 def codex_generate(prompt, size, dest):

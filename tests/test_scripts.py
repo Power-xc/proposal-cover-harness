@@ -80,5 +80,15 @@ class PromptTest(unittest.TestCase):
             gen_element.build_prompt({"preset": "3d-illustration", "fields": {"center": "x"}})
 
 
+class NextPathTest(unittest.TestCase):
+    def test_does_not_reuse_the_name_of_an_image_that_is_still_there(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            elements = Path(tmp)
+            for name in ("A-2.png", "A-3.png", "B-9.png"):
+                (elements / name).touch()
+            self.assertEqual(gen_element.next_path(elements, "A").name, "A-4.png")
+            self.assertEqual(gen_element.next_path(elements, "C").name, "C-1.png")
+
+
 if __name__ == "__main__":
     unittest.main()
