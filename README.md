@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/Power-xc/proposal-cover-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/Power-xc/proposal-cover-harness/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-blue)
-![version](https://img.shields.io/badge/version-1.1.0-informational)
+![version](https://img.shields.io/badge/version-1.1.1-informational)
 
 제안요청서(RFP)를 넣으면 AI 에이전트가 **A4 가로 300dpi 제안서 표지 시안**을 만들어요. 순서는 이래요.
 1. RFP에서 발주기관, 사업명, 일정을 찾아요.
@@ -283,6 +283,7 @@ tests/                           Chrome·Codex 없이 도는 단위 검사
 
 | 버전 | 날짜 | 내용 |
 |---|---|---|
+| 1.1.1 | 2026-12-26 | 앞서 뽑은 그림을 지운 뒤 다시 뽑으면 남은 그림을 덮어쓰던 문제를 고쳤어요. 스킬 설명을 짧게 줄였어요 |
 | 1.1.0 | 2026-12-09 | `illustration` 레이아웃을 차분하게 바꿨어요(리본·글로우·그라데이션을 빼고 강조색 하나로). 3D 프롬프트를 무광·카드 3개 이하로 바꿨어요. 실제 제안 2건 실험과 사용법을 추가했어요 |
 | 1.0.0 | 2026-12-09 | 첫 공개. RFP 읽기, Codex 이미지 생성, 레이아웃 3개, 합성·검수 |
 
